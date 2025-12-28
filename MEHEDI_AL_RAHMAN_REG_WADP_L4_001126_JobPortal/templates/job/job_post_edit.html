@@ -1,0 +1,26 @@
+{% extends 'base/base.html' %}
+
+{% block body %}
+
+
+
+
+<form method="POST">
+    {% csrf_token %}
+    <h2>{{title}}</h2>
+
+    {{form_data}}
+
+    <input type="submit" value="Save">
+</form>
+<br><br><br>
+
+
+
+    
+{% endblock body %}
+
+
+
+
+    

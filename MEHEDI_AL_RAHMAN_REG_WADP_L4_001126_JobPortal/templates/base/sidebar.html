@@ -1,0 +1,30 @@
+
+        <div class="sidebar">
+            <h2>Job Portal</h2>
+             {% if user.is_authenticated %}  
+            <a href="{% url 'home' %}">Browse job</a>
+            
+            {% if request.user.user_type == 'Recruiter' %}
+                
+            
+                
+            <a href="{% url 'postJob' %}">Post job</a>
+            {% endif %}
+            
+            
+            <a href="{% url 'recruiter' %}">Profile</a>
+            {% if request.user.user_type == 'Job_Seeker' %}
+                
+           
+                
+            <a href="{% url 'myapply' %}">My Applications</a>
+            
+             {% endif %}
+            <a href="{% url 'logout' %}">Logout</a>
+            
+            {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+
+            {% endif %}
+        </div>
